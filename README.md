@@ -1,6 +1,6 @@
 # precipEpiFit
 
-`precipEpiFit` is the Day 5 prototype R package for fitting compartmental disease models with and without precipitation forcing.
+`precipEpiFit` is an R package and Shiny app for fitting compartmental disease models with and without precipitation forcing.
 
 The intended workflow is:
 
@@ -59,19 +59,11 @@ data-raw/
 
 Example data were prepared for all three supported diseases.
 
-| Disease | Case data | Precipitation data | Notes |
-|---|---|---|---|
-| influenza | real CDC FluView/Delphi Washington influenza-like illness visits, aggregated monthly, 2015-2019 | NASA POWER Washington State centroid monthly precipitation | 2020 data intentionally excluded |
-| lepto | extracted Brazil monthly leptospirosis data, 2020-2025 | extracted Brazil NASA POWER monthly precipitation | source files copied into this package under `data-raw/source_data/` |
-| measles | real CDC annual United States measles case counts, 2013-2019 | NASA POWER contiguous-U.S.-centroid annual precipitation | 2020 data intentionally excluded |
-
-The package is now self-contained: the source files used to build the examples are cached inside `data-raw/source_data/`, so the installed examples do not depend on any other course folders.
-
-The extraction/download script is:
-
-```text
-data-raw/prepare_example_data.py
-```
+| Disease | Case data | Precipitation data |
+|---|---|---|
+| influenza | real CDC FluView/Delphi Washington influenza-like illness visits, aggregated monthly, 2015-2019 | NASA POWER Washington State centroid monthly precipitation |
+| lepto | extracted Brazil monthly leptospirosis data, 2020-2025 | extracted Brazil NASA POWER monthly precipitation |
+| measles | real CDC annual United States measles case counts, 2013-2019 | NASA POWER contiguous-U.S.-centroid annual precipitation |
 
 ## Basic usage after installing/loading package
 
@@ -195,11 +187,11 @@ The app supports:
 
 ### GitHub usage
 
-If this package remains in the `day 5 make a tool` subdirectory of your GitHub repository, users can install it with:
+Install the package from GitHub with:
 
 ```r
 install.packages("remotes")
-remotes::install_github("YOUR-GITHUB-USER/YOUR-REPO", subdir = "day 5 make a tool")
+remotes::install_github("skernallely/precipEpiFit")
 library(precipEpiFit)
 launch_precip_epi_app()
 ```
@@ -208,10 +200,36 @@ Users can also run the app directly from GitHub without installing the package, 
 
 ```r
 install.packages(c("shiny", "ggplot2", "dplyr", "lubridate", "rmarkdown"))
-shiny::runGitHub("YOUR-REPO", "YOUR-GITHUB-USER", subdir = "day 5 make a tool/inst/app")
+shiny::runGitHub("precipEpiFit", "skernallely", subdir = "inst/app")
 ```
 
-Replace `YOUR-GITHUB-USER/YOUR-REPO` with your GitHub account and repository name.
+For most users, installing with `remotes::install_github("skernallely/precipEpiFit")` and then running `launch_precip_epi_app()` is the recommended route.
+
+## Quick GitHub install test
+
+After pushing changes to GitHub, test in a fresh R session:
+
+```r
+install.packages("remotes")
+remotes::install_github("skernallely/precipEpiFit", upgrade = "never")
+
+library(precipEpiFit)
+list_supported_diseases()
+
+ex <- load_example_dataset("lepto")
+result <- run_precip_model_comparison(
+  case_data = ex$cases,
+  precip_data = ex$precipitation,
+  disease = "lepto",
+  population = 215000000,
+  interval = "month"
+)
+
+summarize_model_diagnostics(result)
+launch_precip_epi_app()
+```
+
+In the Shiny app, select `Example data`, choose `lepto`, click `Run model comparison`, check the plots, and try `Download report ZIP`.
 
 ## HTML report generation
 

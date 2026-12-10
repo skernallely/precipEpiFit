@@ -1,0 +1,38 @@
+Model diagnostics summary
+=========================
+
+Disease: lepto
+Population: 215,000,000
+Observations: 72
+Period: 2020-01-01 to 2025-12-01
+Total cases: 101,283
+
+Input data summary
+      variable  n missing minimum  median      mean maximum     total
+         cases 72       0     467 1302.50 1406.7083  4810.0 101283.00
+ precipitation 72       0       0  111.88  123.5151   463.4   8893.09
+
+Model comparison
+                 model disease use_precipitation    logLik      AIC      BIC
+ without_precipitation   lepto             FALSE -46057.34 92122.68 92131.79
+    with_precipitation   lepto              TRUE -41313.47 82636.93 82648.31
+     RMSE      MAE correlation delta_AIC_vs_without delta_RMSE_vs_without
+ 731.8082 521.2792   0.3594025                 0.00                0.0000
+ 560.2807 344.5509   0.6949613             -9485.75             -171.5275
+
+Fitted parameters
+                 model        parameter        value
+ without_precipitation             beta    0.3460244
+ without_precipitation            gamma    0.3333333
+ without_precipitation   reporting_rate    1.0000000
+ without_precipitation initial_infected 2525.6972979
+    with_precipitation             beta    0.3353355
+    with_precipitation            gamma    0.3333333
+    with_precipitation   reporting_rate    1.0000000
+    with_precipitation initial_infected 2358.4857233
+    with_precipitation    precip_effect    0.2793392
+
+Interpretation
+- The precipitation model has lower AIC by 9485.75.
+- The precipitation model reduces RMSE by 171.53 cases.
+- Estimated precipitation effect is positive: 0.2793.

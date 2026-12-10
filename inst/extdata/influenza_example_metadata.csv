@@ -1,0 +1,2 @@
+disease,case_data_type,precipitation_data_type,time_interval,description
+influenza,observed real public data,observed NASA POWER public data,month,Real CDC FluView/Delphi Washington influenza-like illness visits for 2015-2019 paired with NASA POWER Washington precipitation. 2020 data are intentionally excluded.

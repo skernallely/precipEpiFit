@@ -1,0 +1,10 @@
+"model","parameter","value"
+"without_precipitation","beta",0.346024406746633
+"without_precipitation","gamma",0.333333333333333
+"without_precipitation","reporting_rate",1
+"without_precipitation","initial_infected",2525.69729791959
+"with_precipitation","beta",0.335335527869166
+"with_precipitation","gamma",0.333333333333333
+"with_precipitation","reporting_rate",1
+"with_precipitation","initial_infected",2358.48572334736
+"with_precipitation","precip_effect",0.279339208851697

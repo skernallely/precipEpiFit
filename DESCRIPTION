@@ -1,0 +1,31 @@
+Package: precipEpiFit
+Title: Fit Compartmental Disease Models With and Without Precipitation Forcing
+Version: 0.0.0.9000
+Authors@R: c(
+    person("EPID 799", "Team", email = "example@example.com", role = c("aut", "cre"))
+  )
+Description: Tools to validate case and precipitation time series, align time intervals, fit disease-specific compartmental models with and without precipitation forcing, and compare whether precipitation improves fit to observed case data.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Depends:
+    R (>= 4.2.0)
+Imports:
+    deSolve,
+    dplyr,
+    ggplot2,
+    lubridate,
+    readr,
+    rlang,
+    rmarkdown,
+    shiny,
+    stats,
+    tidyr,
+    utils
+Suggests:
+    DT,
+    htmltools,
+    knitr,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3

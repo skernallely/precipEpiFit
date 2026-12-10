@@ -1,0 +1,42 @@
+Model diagnostics summary
+=========================
+
+Disease: measles
+Population: 340,000,000
+Observations: 7
+Period: 2013-01-01 to 2019-01-01
+Total cases: 2,903
+
+Input data summary
+      variable n missing minimum median     mean maximum   total
+         cases 7       0   86.00 188.00 414.7143 1274.00 2903.00
+ precipitation 7       0  595.38 720.56 733.7200  914.38 5136.04
+
+Model comparison
+                 model disease use_precipitation    logLik      AIC      BIC
+ without_precipitation measles             FALSE -4366.413 8744.825 8744.501
+    with_precipitation measles              TRUE -4220.770 8455.540 8455.161
+     RMSE      MAE correlation delta_AIC_vs_without delta_RMSE_vs_without
+ 373.1075 329.1986   0.3574539               0.0000               0.00000
+ 354.0568 310.5153   0.4610883            -289.2855             -19.05064
+
+Fitted parameters
+                 model        parameter        value
+ without_precipitation             beta 1.637279e-01
+ without_precipitation            sigma 2.000000e-01
+ without_precipitation            gamma 7.142857e-02
+ without_precipitation   reporting_rate 1.000000e+00
+ without_precipitation  initial_exposed 1.569438e+03
+ without_precipitation initial_infected 4.003947e+03
+    with_precipitation             beta 3.268372e-01
+    with_precipitation            sigma 2.000000e-01
+    with_precipitation            gamma 7.142857e-02
+    with_precipitation   reporting_rate 1.000000e+00
+    with_precipitation  initial_exposed 1.676194e+03
+    with_precipitation initial_infected 4.336786e+03
+    with_precipitation    precip_effect 2.000000e+00
+
+Interpretation
+- The precipitation model has lower AIC by 289.29.
+- The precipitation model reduces RMSE by 19.05 cases.
+- Estimated precipitation effect is positive: 2.

@@ -1,0 +1,2 @@
+"disease","population","observations","start_period","end_period","total_cases","mean_cases","mean_precipitation","precipitation_effect","precipitation_model_delta_AIC","precipitation_model_delta_RMSE","precipitation_improved_AIC","precipitation_improved_RMSE"
+"measles",3.4e+08,7,"2013-01-01","2019-01-01",2903,414.714285714286,733.72,2,-289.285511417183,-19.0506445892407,TRUE,TRUE

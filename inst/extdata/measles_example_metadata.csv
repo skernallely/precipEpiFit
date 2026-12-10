@@ -1,0 +1,2 @@
+disease,case_data_type,precipitation_data_type,time_interval,description
+measles,observed real public data,observed NASA POWER public data,year,Real CDC annual United States measles case counts for 2013-2019 paired with NASA POWER contiguous-U.S.-centroid annual precipitation. 2020 data are intentionally excluded.

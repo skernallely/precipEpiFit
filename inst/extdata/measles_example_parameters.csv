@@ -1,0 +1,7 @@
+disease,parameter,value,unit,source_note
+measles,model,SEIR,model structure,SEIR model with latent period
+measles,beta,6.0,per year,Initial high-transmission measles parameter for annual fitting
+measles,sigma,0.10,per year,Initial latent-to-infectious transition parameter
+measles,gamma,0.1429,per year,Initial recovery parameter
+measles,precip_effect,0,log multiplier per 1 SD precipitation,Expected weak/no direct precipitation effect; negative-control comparison
+measles,reporting_rate,0.60,proportion,Initial reporting fraction

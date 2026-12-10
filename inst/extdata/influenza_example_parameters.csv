@@ -1,0 +1,7 @@
+disease,parameter,value,unit,source_note
+influenza,model,SIRS,model structure,SIRS model with waning immunity
+influenza,beta,0.65,per month,Initial baseline transmission parameter for monthly SIRS fitting
+influenza,gamma,0.25,per month,Initial recovery parameter for monthly influenza-like illness fitting
+influenza,omega,0.0056,per month,Initial waning immunity parameter
+influenza,precip_effect,0,log multiplier per 1 SD precipitation,Exploratory precipitation effect; not assumed causal for influenza
+influenza,reporting_rate,0.10,proportion,Initial observation/reporting fraction for ILI visit data

@@ -1,0 +1,2 @@
+disease,case_data_type,precipitation_data_type,time_interval,description
+lepto,observed extracted/cached,observed NASA POWER public data,month,Brazil monthly leptospirosis cases from package-cached DATASUS/SINAN-derived course source data paired with Brazil NASA POWER precipitation.

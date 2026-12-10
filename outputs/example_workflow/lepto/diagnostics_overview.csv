@@ -1,0 +1,2 @@
+"disease","population","observations","start_period","end_period","total_cases","mean_cases","mean_precipitation","precipitation_effect","precipitation_model_delta_AIC","precipitation_model_delta_RMSE","precipitation_improved_AIC","precipitation_improved_RMSE"
+"lepto",2.15e+08,72,"2020-01-01","2025-12-01",101283,1406.70833333333,123.515138888889,0.279339208851697,-9485.75012559281,-171.527483978993,TRUE,TRUE

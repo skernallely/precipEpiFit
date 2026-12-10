@@ -1,0 +1,7 @@
+disease,parameter,value,unit,source_note
+lepto,model,SIR_env,model structure,SIR model with precipitation-modified transmission
+lepto,beta,0.30,per month,Initial environmental transmission rate
+lepto,gamma,0.10,per month,Initial recovery rate reflecting acute illness duration
+lepto,precip_effect,0.35,log multiplier per 1 SD precipitation,Positive rainfall/flooding association for leptospirosis
+lepto,precip_lag,1,months,Initial lag between heavy rainfall and reported cases
+lepto,reporting_rate,0.15,proportion,Initial observation/reporting fraction

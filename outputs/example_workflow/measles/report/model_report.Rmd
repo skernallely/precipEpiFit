@@ -1,0 +1,86 @@
+---
+title: "Precipitation model diagnostics: measles"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+read_csv <- function(path) utils::read.csv(path, stringsAsFactors = FALSE, check.names = FALSE)
+show_table <- function(x) {
+  if (requireNamespace('knitr', quietly = TRUE)) knitr::kable(x) else print(x)
+}
+```
+
+# Summary
+
+```{r overview}
+overview <- read_csv("data/diagnostics_overview.csv")
+show_table(overview)
+```
+
+# Plain-language interpretation
+
+```{r interpretation}
+interpretation <- read_csv("data/diagnostics_interpretation.csv")
+for (msg in interpretation$message) cat('- ', msg, '\n', sep = '')
+```
+
+# Model inputs
+
+## Input data summary
+
+```{r input-summary}
+input_summary <- read_csv("data/input_summary.csv")
+show_table(input_summary)
+```
+
+## Precipitation data entered
+
+![](plots/input_precipitation.png)
+
+## Aligned model inputs
+
+```{r model-inputs}
+model_inputs <- read_csv("data/aligned_model_inputs.csv")
+show_table(utils::head(model_inputs, 20))
+```
+
+# Model comparison diagnostics
+
+```{r comparison}
+comparison <- read_csv("data/model_comparison.csv")
+show_table(comparison)
+```
+
+![](plots/model_comparison_aic.png)
+
+# Fitted parameters
+
+```{r parameters}
+parameters <- read_csv("data/fitted_parameters.csv")
+show_table(parameters)
+```
+
+# Diagnostic plots
+
+## Observed vs predicted cases
+
+![](plots/observed_vs_predicted.png)
+
+## Residuals
+
+![](plots/residuals.png)
+
+## Precipitation effect
+
+![](plots/precipitation_effect.png)
+
+# Artifact files
+
+The report generator also wrote CSV and text artifacts in the `data/` folder next to this report.
+
+HTML output target: `measles_model_report.html`

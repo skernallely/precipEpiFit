@@ -1,0 +1,4 @@
+"item","message"
+"AIC","The precipitation model has lower AIC by 9485.75."
+"RMSE","The precipitation model reduces RMSE by 171.53 cases."
+"precipitation_effect","Estimated precipitation effect is positive: 0.2793."

@@ -1,0 +1,5 @@
+^outputs$
+^outputs/.*
+^\.Rproj\.user$
+^\.git$
+^\.gitignore$

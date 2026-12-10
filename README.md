@@ -167,7 +167,9 @@ The diagnostics object includes:
 
 ## Shiny app
 
-Launch the app after installing/loading the package:
+[Open the precipEpiFit Shiny app](https://skernallely.shinyapps.io/precipEpiFit/)
+
+Or launch the app after installing/loading the package:
 
 ```r
 library(precipEpiFit)
@@ -202,8 +204,6 @@ Users can also run the app directly from GitHub without installing the package, 
 install.packages(c("shiny", "ggplot2", "dplyr", "lubridate", "rmarkdown"))
 shiny::runGitHub("precipEpiFit", "skernallely", subdir = "inst/app")
 ```
-
-For most users, installing with `remotes::install_github("skernallely/precipEpiFit")` and then running `launch_precip_epi_app()` is the recommended route.
 
 ## Quick GitHub install test
 

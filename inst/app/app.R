@@ -6,11 +6,19 @@ load_precip_epi_fit <- function() {
     return(invisible(TRUE))
   }
 
-  pkg_root <- normalizePath(file.path(getwd(), "..", ".."), winslash = "/", mustWork = FALSE)
-  r_dir <- file.path(pkg_root, "R")
-  if (!dir.exists(r_dir)) {
+  wd <- normalizePath(getwd(), winslash = "/", mustWork = TRUE)
+  candidate_roots <- unique(c(
+    wd,
+    dirname(wd),
+    dirname(dirname(wd)),
+    normalizePath(file.path(wd, "..", ".."), winslash = "/", mustWork = FALSE)
+  ))
+  r_dirs <- file.path(candidate_roots, "R")
+  r_dir <- r_dirs[dir.exists(r_dirs)][1]
+
+  if (is.na(r_dir)) {
     stop(
-      "Could not load precipEpiFit. Install the package first or run this app from inst/app in the source tree."
+      "Could not load precipEpiFit. Install the package first, deploy from the package root, or run this app from inst/app in the source tree."
     )
   }
 

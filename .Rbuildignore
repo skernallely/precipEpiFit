@@ -5,3 +5,5 @@
 ^\.gitignore$
 ^\.github$
 ^\.github/.*
+^\.rscignore$
+^app\.R$

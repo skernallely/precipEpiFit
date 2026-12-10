@@ -13,51 +13,52 @@ The intended workflow is:
    - with precipitation-modified transmission
 6. Tool compares the fits using AIC, BIC, RMSE, MAE, correlation, and log-likelihood.
 
-## Current prototype contents
 
-```text
-R/
-  compare.R
-  data_validation.R
-  diagnostics.R
-  disease_defaults.R
-  examples.R
-  fit.R
-  simulate.R
-  time_alignment.R
-  plots.R
-  report.R
-  shiny_app.R
-  workflow.R
-inst/app/
-  app.R
-inst/extdata/
-  influenza_example_cases.csv
-  influenza_example_precipitation.csv
-  influenza_example_parameters.csv
-  influenza_example_metadata.csv
-  lepto_example_cases.csv
-  lepto_example_precipitation.csv
-  lepto_example_parameters.csv
-  lepto_example_metadata.csv
-  measles_example_cases.csv
-  measles_example_precipitation.csv
-  measles_example_parameters.csv
-  measles_example_metadata.csv
-data-raw/
-  prepare_example_data.py
-  source_data/
-    source_2020_to_2025_lepto_data.csv
-    source_brazil_national_monthly_precipitation.csv
-    source_cdc_measles_cases_outbreaks.html
-    source_delphi_fluview_washington_2015_2019.json
-    source_nasa_power_us_centroid_monthly_precip_2013_2019.json
-    source_nasa_power_washington_monthly_precip_2015_2019.json
+### Installing the package
+
+Install the package from GitHub with:
+
+```r
+install.packages("remotes")
+remotes::install_github("skernallely/precipEpiFit")
+library(precipEpiFit)
+launch_precip_epi_app()
 ```
 
-## Example data
+Users can also run the app directly from GitHub without installing the package, but they still need the runtime dependencies:
 
-Example data were prepared for all three supported diseases.
+```r
+install.packages(c("shiny", "ggplot2", "dplyr", "lubridate", "rmarkdown"))
+shiny::runGitHub("precipEpiFit", "skernallely", subdir = "inst/app")
+```
+
+## Run the Shiny app
+
+[Open the precipEpiFit Shiny app](https://skernallely.shinyapps.io/precipEpiFit/)
+
+Or launch the app after installing/loading the package:
+
+```r
+library(precipEpiFit)
+launch_precip_epi_app()
+```
+
+The app supports:
+
+- bundled example datasets
+- user-uploaded case and precipitation CSV files
+- column mapping for uploaded files
+- disease, interval, and population settings
+- model comparison diagnostics
+- model-input summaries
+- precipitation, fitted-case, residual, and comparison plots
+- downloadable report ZIP with HTML, Rmd, CSV artifacts, and PNG plots
+
+## Data
+
+You can upload your own case and precipitation data for influenza, leptospirosis or measles.
+
+Example data are also available for all three supported diseases:
 
 | Disease | Case data | Precipitation data |
 |---|---|---|
@@ -87,53 +88,9 @@ result <- run_precip_model_comparison(
 result$comparison
 ```
 
-## Example workflow script
+## Features
 
-From the package root, run one of:
-
-```powershell
-Rscript scripts/run_example_workflow.R lepto
-Rscript scripts/run_example_workflow.R influenza
-Rscript scripts/run_example_workflow.R measles
-```
-
-or with Make:
-
-```powershell
-make example-workflow
-```
-
-The script writes comparison tables, model-input summaries, fitted values, diagnostics, diagnostic plots, and an HTML report to:
-
-```text
-outputs/example_workflow/<disease>/
-```
-
-Generated diagnostics and data exports include:
-
-- `model_comparison.csv`
-- `aligned_model_inputs.csv`
-- `diagnostics_overview.csv`
-- `input_summary.csv`
-- `fitted_parameters.csv`
-- `diagnostics_interpretation.csv`
-- `diagnostics_summary.txt`
-
-Generated plots include:
-
-- `observed_vs_predicted.png`
-- `residuals.png`
-- `input_precipitation.png`
-- `precipitation_effect.png`
-- `model_comparison_aic.png`
-
-The rendered HTML report is written under:
-
-```text
-outputs/example_workflow/<disease>/report/
-```
-
-## Disease defaults
+### Disease defaults
 
 Use:
 
@@ -144,7 +101,7 @@ get_disease_defaults("lepto")
 get_disease_defaults("measles")
 ```
 
-## Diagnostics summary
+### Diagnostics summary
 
 After running `run_precip_model_comparison()`, use:
 
@@ -165,73 +122,7 @@ The diagnostics object includes:
 - plain-language interpretation
 - aligned model inputs
 
-## Shiny app
-
-[Open the precipEpiFit Shiny app](https://skernallely.shinyapps.io/precipEpiFit/)
-
-Or launch the app after installing/loading the package:
-
-```r
-library(precipEpiFit)
-launch_precip_epi_app()
-```
-
-The app supports:
-
-- bundled example datasets
-- user-uploaded case and precipitation CSV files
-- column mapping for uploaded files
-- disease, interval, and population settings
-- model comparison diagnostics
-- model-input summaries
-- precipitation, fitted-case, residual, and comparison plots
-- downloadable report ZIP with HTML, Rmd, CSV artifacts, and PNG plots
-
-### GitHub usage
-
-Install the package from GitHub with:
-
-```r
-install.packages("remotes")
-remotes::install_github("skernallely/precipEpiFit")
-library(precipEpiFit)
-launch_precip_epi_app()
-```
-
-Users can also run the app directly from GitHub without installing the package, but they still need the runtime dependencies:
-
-```r
-install.packages(c("shiny", "ggplot2", "dplyr", "lubridate", "rmarkdown"))
-shiny::runGitHub("precipEpiFit", "skernallely", subdir = "inst/app")
-```
-
-## Quick GitHub install test
-
-After pushing changes to GitHub, test in a fresh R session:
-
-```r
-install.packages("remotes")
-remotes::install_github("skernallely/precipEpiFit", upgrade = "never")
-
-library(precipEpiFit)
-list_supported_diseases()
-
-ex <- load_example_dataset("lepto")
-result <- run_precip_model_comparison(
-  case_data = ex$cases,
-  precip_data = ex$precipitation,
-  disease = "lepto",
-  population = 215000000,
-  interval = "month"
-)
-
-summarize_model_diagnostics(result)
-launch_precip_epi_app()
-```
-
-In the Shiny app, select `Example data`, choose `lepto`, click `Run model comparison`, check the plots, and try `Download report ZIP`.
-
-## HTML report generation
+### HTML report generation
 
 After running `run_precip_model_comparison()`, use:
 
@@ -253,7 +144,7 @@ The report generator writes:
 - CSV diagnostics and model-input artifacts
 - PNG diagnostic plots
 
-## Plotting helpers
+### Plotting helpers
 
 After running `run_precip_model_comparison()`, use:
 

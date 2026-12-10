@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.Rcheck/
+*.Rcheck/
+*.tar.gz
+outputs/
+.DS_Store
+Thumbs.db

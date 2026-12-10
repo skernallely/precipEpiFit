@@ -8,7 +8,13 @@ load_example_dataset <- function(disease) {
   disease <- match.arg(tolower(disease), list_supported_diseases())
   ext <- system.file("extdata", package = "precipEpiFit")
   if (identical(ext, "")) {
-    ext <- file.path(getwd(), "inst", "extdata")
+    candidates <- file.path(
+      c(getwd(), dirname(getwd()), dirname(dirname(getwd()))),
+      "inst",
+      "extdata"
+    )
+    ext <- candidates[dir.exists(candidates)][1]
+    if (is.na(ext)) ext <- file.path(getwd(), "inst", "extdata")
   }
 
   files <- list(

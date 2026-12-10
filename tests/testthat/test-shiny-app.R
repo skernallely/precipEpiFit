@@ -1,5 +1,8 @@
 test_that("Shiny app files are present", {
-  app_file <- file.path("..", "..", "inst", "app", "app.R")
+  app_file <- system.file("app", "app.R", package = "precipEpiFit")
+  if (identical(app_file, "")) {
+    app_file <- file.path("..", "..", "inst", "app", "app.R")
+  }
   if (!file.exists(app_file)) {
     app_file <- file.path("inst", "app", "app.R")
   }

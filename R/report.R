@@ -101,7 +101,7 @@ generate_model_report <- function(result,
   utils::write.csv(diagnostics$model_inputs, paths$model_inputs_csv, row.names = FALSE)
   utils::write.csv(result$fit_without_precipitation$fitted, paths$fitted_without_csv, row.names = FALSE)
   utils::write.csv(result$fit_with_precipitation$fitted, paths$fitted_with_csv, row.names = FALSE)
-  writeLines(capture.output(print(diagnostics)), paths$diagnostics_txt)
+  writeLines(utils::capture.output(print(diagnostics)), paths$diagnostics_txt)
 
   if (requireNamespace("ggplot2", quietly = TRUE)) {
     ggplot2::ggsave(paths$observed_vs_predicted_png, plot_observed_vs_predicted(result), width = 9, height = 5, dpi = 300)
